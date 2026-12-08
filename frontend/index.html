@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Game</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">✦</span><span>SPACE GAME</span></div>
+      <div class="connection"><span class="dot"></span> Сервер готов</div>
+    </header>
+
+    <section id="homeScreen" class="screen home-screen">
+      <div class="hero">
+        <div class="eyebrow">ОНЛАЙН-ПРОСТРАНСТВО</div>
+        <h1>Исследуй космос<br><span>вместе или один</span></h1>
+        <p>Создай комнату с друзьями или отправляйся исследовать карту самостоятельно.</p>
+        <label for="playerName">Имя игрока</label>
+        <input id="playerName" maxlength="16" value="Игрок" placeholder="Введите имя">
+        <div class="actions">
+          <button id="createBtn" class="primary">Создать лобби</button>
+          <button id="showJoinBtn" class="secondary">Присоединиться</button>
+          <button id="singleBtn" class="outline">Одиночная прогулка</button>
+        </div>
+        <div id="joinPanel" class="join-panel hidden">
+          <input id="roomCode" maxlength="5" placeholder="КОД КОМНАТЫ">
+          <button id="joinBtn" class="primary">Войти</button>
+        </div>
+        <p id="homeMessage" class="message"></p>
+      </div>
+      <div class="planet planet-one"></div><div class="planet planet-two"></div>
+    </section>
+
+    <section id="lobbyScreen" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div><div class="eyebrow">КОМНАТА ОЖИДАНИЯ</div><h2>Лобби <span id="lobbyCode"></span></h2></div>
+        <button id="leaveLobbyBtn" class="secondary small">Выйти</button>
+      </div>
+      <div class="lobby-layout">
+        <div class="panel">
+          <div class="panel-title"><h3>Участники</h3><strong id="playerCount">1 / 5</strong></div>
+          <div id="playersList" class="players-list"></div>
+          <div class="room-hint">Поделись кодом комнаты с друзьями. Они могут войти с другого устройства.</div>
+          <button id="copyCodeBtn" class="secondary full">Скопировать код</button>
+        </div>
+        <div class="panel map-preview">
+          <div class="eyebrow">ИГРОВАЯ КАРТА</div>
+          <div class="mini-map"><span>✦</span><span>✦</span><span>✦</span></div>
+          <h3>Готовы к исследованию?</h3>
+          <p>Игроки видят перемещения друг друга после подключения.</p>
+          <div class="room-status"><span class="dot"></span> Комната активна</div>
+        </div>
+      </div>
+      <div class="panel multiplayer-panel">
+        <div><div class="eyebrow">МУЛЬТИПЛЕЕР</div><h3>Прогулка по карте</h3><p>Управляй персонажем клавишами WASD или стрелками.</p></div>
+        <canvas id="multiCanvas" width="800" height="500"></canvas>
+      </div>
+    </section>
+
+    <section id="singleScreen" class="screen game-screen hidden">
+      <div class="game-heading">
+        <div><div class="eyebrow">ОДИНОЧНЫЙ РЕЖИМ</div><h2>Свободное исследование</h2></div>
+        <button id="backHomeBtn" class="secondary small">В меню</button>
+      </div>
+      <div class="panel solo-panel">
+        <div class="game-info"><span>Игрок: <b id="soloName">Игрок</b></span><span>Управление: <b>WASD / ← ↑ → ↓</b></span></div>
+        <canvas id="singleCanvas" width="800" height="500"></canvas>
+        <p class="hint">Исследуй карту. Не проходи сквозь стены — столкновения обрабатываются игрой.</p>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/lobby.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

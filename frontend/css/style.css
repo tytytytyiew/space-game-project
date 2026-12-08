@@ -1,0 +1,59 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{font-family:Manrope,Arial,sans-serif;color:#eef3ff;background:#080d1b;font-synthesis:none}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 10%,#18284b 0,transparent 35%),radial-gradient(ellipse at 10% 85%,#111b39 0,transparent 35%),#080d1b}
+button,input{font:inherit}
+button{cursor:pointer;border:0;border-radius:12px;padding:13px 18px;font-weight:800;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.12)}
+input{width:100%;border:1px solid #2b3a5c;background:#0d162b;color:#fff;border-radius:11px;padding:14px;outline:none}
+input:focus{border-color:#7c8cff}
+.app{max-width:1180px;margin:auto;padding:0 28px 60px}
+.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1c2944}
+.brand{display:flex;gap:11px;align-items:center;font-weight:800;letter-spacing:2px}
+.brand-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#6576ff;font-size:22px}
+.connection,.room-status{font-size:12px;color:#9eaccb;display:flex;align-items:center;gap:8px}
+.dot{width:8px;height:8px;background:#42d6a4;border-radius:50%;display:inline-block;box-shadow:0 0 12px #42d6a4}
+.screen{position:relative}
+.hidden{display:none!important}
+.home-screen{min-height:650px;display:flex;align-items:center;overflow:hidden}
+.hero{position:relative;z-index:2;max-width:560px;padding:70px 0}
+.eyebrow{font-size:10px;letter-spacing:2.5px;color:#8495ff;font-weight:800;margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,66px);line-height:1.1;letter-spacing:-3px;margin:0 0 18px}
+h1 span{color:#8495ff}
+.hero>p{color:#a4b0cb;line-height:1.8;max-width:480px}
+label{display:block;font-size:12px;color:#aab6d1;margin:28px 0 8px}
+.hero input{max-width:360px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.primary{background:#7180ff;color:white}.secondary{background:#1a2947;color:#dce5ff;border:1px solid #304269}.outline{background:transparent;color:#aebaff;border:1px solid #5365b2}
+.join-panel{display:flex;gap:10px;max-width:360px;margin-top:14px}
+.join-panel input{text-transform:uppercase}
+.message{min-height:20px;font-size:13px;color:#ff9b9b}
+.planet{position:absolute;border-radius:50%;filter:blur(1px);pointer-events:none}
+.planet-one{width:330px;height:330px;right:7%;top:22%;background:radial-gradient(circle at 35% 30%,#7d91ff,#3545a3 45%,#171e55 72%,transparent 73%);box-shadow:0 0 100px #3545a355}
+.planet-two{width:80px;height:80px;right:3%;top:12%;background:radial-gradient(circle at 35% 30%,#e2e8ff,#6678c9 65%,transparent 70%)}
+.game-screen{padding-top:42px}
+.game-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+h2{font-size:30px;margin:0;letter-spacing:-1px}
+h2 span{color:#8495ff}
+.small{padding:10px 16px}
+.lobby-layout{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.panel{background:linear-gradient(145deg,#111d35,#0c1529);border:1px solid #243452;border-radius:18px;padding:22px}
+.panel-title{display:flex;align-items:center;justify-content:space-between}
+h3{margin:0 0 14px;font-size:18px}
+.panel-title strong{color:#8495ff}
+.players-list{display:grid;gap:9px;margin:14px 0}
+.player-row{display:flex;align-items:center;gap:10px;padding:10px;background:#172540;border-radius:10px;font-size:13px}
+.avatar{width:30px;height:30px;border-radius:9px;background:#596bdf;display:grid;place-items:center;font-weight:800}
+.empty-slot{color:#71809e;background:#101b30}
+.room-hint,.panel p,.hint{font-size:12px;color:#91a0bf;line-height:1.7}
+.full{width:100%;margin-top:10px}
+.map-preview{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.mini-map{width:100%;height:115px;border:1px solid #34466c;border-radius:12px;margin:8px 0 18px;background:linear-gradient(90deg,transparent 49%,#2b3b60 50%,transparent 51%),linear-gradient(0deg,transparent 49%,#2b3b60 50%,transparent 51%),#101c34;display:flex;align-items:center;justify-content:space-around;color:#8797ff}
+.multiplayer-panel{margin-top:18px}
+.multiplayer-panel canvas{width:100%;height:auto}
+.solo-panel canvas{width:100%;height:auto;display:block;border-radius:12px}
+.game-info{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:12px;color:#a6b4d0;margin-bottom:14px}
+.game-info b{color:#e7ecff}
+canvas{background:#0b1428;border:1px solid #293a5c}
+.hint{margin-bottom:0}
+@media(max-width:700px){.app{padding:0 16px 35px}.home-screen{min-height:600px}.planet-one{right:-180px;opacity:.5}.lobby-layout{grid-template-columns:1fr}.hero{padding:45px 0}.actions{flex-direction:column;align-items:stretch}.join-panel{max-width:none}.game-heading{align-items:flex-start;gap:12px}.game-info{flex-direction:column}}

@@ -1,0 +1,14 @@
+{
+  "name": "space-game-project",
+  "version": "1.0.0",
+  "description": "Многопользовательские лобби и одиночная прогулка по карте",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  }
+}
